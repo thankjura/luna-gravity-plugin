@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/thankjura/luna-schemas/refs/heads/master/luna-plugin.schema.json?v=12
 
 key: ${project.groupId}.${project.artifactId}
+routePrefix: gravity
 name: ${project.name}
 version: ${project.version}
 description: "${project.description}"
@@ -18,19 +19,19 @@ scanPackages:
   - ru.slie.luna.plugins.gravity
 routes:
   - routeName: gravityConsole
-    routePath: gravity/console
+    routePath: console
     component: frontend/ConsoleView.js
     parent: admin
   - routeName: gravityWorkflows
-    routePath: gravity/workflows
+    routePath: workflows
     component: frontend/WorkflowScriptsView.js
     parent: admin
   - routeName: gravityListeners
-    routePath: gravity/listeners/:id?
+    routePath: listeners/:id?
     component: frontend/ListenerScriptsView.js
     parent: admin
   - routeName: gravityScripts
-    routePath: gravity/scripts
+    routePath: scripts
     component: frontend/ScriptFilesView.js
     parent: admin
 restPackages:

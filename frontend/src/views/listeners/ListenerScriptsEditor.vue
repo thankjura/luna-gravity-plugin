@@ -32,7 +32,7 @@ const loadScript = (scriptId: string) => {
   }
   const id = Number(scriptId);
   if (!id) {
-    router.push("/admin/gravity/listeners");
+    router.push({name: "gravityListeners"});
     return;
   }
 
@@ -101,7 +101,7 @@ onMounted(() => {
     <nav class="breadcrumbs header">
       <ol role="list">
         <li>{{ $i18n.t("Gravity") }}</li>
-        <li><router-link to="/admin/gravity/listeners">{{ $i18n.t("Listeners") }}</router-link></li>
+        <li><router-link :to="{name: 'gravityListeners'}">{{ $i18n.t("Listeners") }}</router-link></li>
         <li>{{ scriptName }}</li>
       </ol>
     </nav>
