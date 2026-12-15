@@ -13,12 +13,17 @@ public class ScriptLogger implements AutoCloseable {
     private final org.apache.logging.log4j.core.Logger logger;
 
     public ScriptLogger(String loggerName, Consumer<String> logConsumer) {
-        String name = "ScriptAppender-" + System.currentTimeMillis();
+        long threadId = Thread.currentThread().threadId();
+        String name = "ScriptAppender-" + java.util.UUID.randomUUID();
         this.logger = (org.apache.logging.log4j.core.Logger) LogManager.getLogger(loggerName);
 
         this.appender = new AbstractAppender(name, null, null, true, Property.EMPTY_ARRAY) {
             @Override
             public void append(org.apache.logging.log4j.core.LogEvent event) {
+                // The named logger is shared by concurrent console, MCP and workflow invocations.
+                if (event.getThreadId() != threadId) {
+                    return;
+                }
                 String msg = String.format("[%s] %s - %s",
                         event.getLevel(),
                         event.getLoggerName(),

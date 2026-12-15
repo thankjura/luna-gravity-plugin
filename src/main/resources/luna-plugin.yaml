@@ -89,3 +89,19 @@ components:
   - key: ScriptGlobalListener
     name: Run custom listeners
     className: ru.slie.luna.plugins.gravity.listener.GravityGlobalListener
+mcpToolProviders:
+  - key: GravityScriptTools
+    name: Gravity Groovy console
+    className: ru.slie.luna.plugins.gravity.mcp.GravityScriptTools
+  - key: GravityApiTools
+    name: Installed Luna Java API
+    className: ru.slie.luna.plugins.gravity.mcp.GravityApiTools
+  - key: GravityWorkflowTools
+    name: Gravity workflow scripts
+    className: ru.slie.luna.plugins.gravity.mcp.GravityWorkflowTools
+aiGuides:
+  - key: groovy
+    title: Gravity Groovy scripting
+    whenToUse: Before running Groovy, recording worklogs for other authors or adding workflow scripts.
+    path: ai/gravity.md
+    target: admin

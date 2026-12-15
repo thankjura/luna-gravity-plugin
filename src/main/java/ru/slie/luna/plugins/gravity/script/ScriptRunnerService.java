@@ -110,9 +110,10 @@ public class ScriptRunnerService {
     }
 
     private Object execute(Function<Binding, Script> factory, Map<String, Object> params, Consumer<String> logConsumer) throws ValidateException {
-        try (ScriptLogger logger = new ScriptLogger("GravityScript", logConsumer)) {
+        try (ScriptLogger logger = new ScriptLogger("GravityScript", logConsumer);
+             ConsumerWriter out = new ConsumerWriter(logConsumer)) {
             Binding binding = new Binding(params);
-            binding.setVariable("out", new ConsumerWriter(logConsumer));
+            binding.setVariable("out", out);
             binding.setVariable("log", logger.getlogger());
             Script script = factory.apply(binding);
             return script.run();
@@ -123,6 +124,10 @@ public class ScriptRunnerService {
         } catch (MissingPropertyException e) {
             throw new ValidateException("message", i18n.getText("gravity.script.property_not_found", e.getProperty()));
         } catch (Throwable e) {
+            // Groovy can throw a checked validation error directly from Script.run().
+            if (e instanceof ValidateException validation) {
+                throw validation;
+            }
             throw new ValidateException("message", e.getLocalizedMessage());
         }
     }
